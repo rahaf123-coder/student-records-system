@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndabaX Sudan 2025</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    body {
+      overflow-x: hidden;
+    }
+    /* Stars background */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: -10;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+    /* 3D grid */
+    .grid-3d {
+      position: absolute;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      background: transparent;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      transform: rotateX(60deg) rotateZ(45deg);
+      z-index: -5;
+    }
+  </style>
+</head>
+<body class="bg-black text-white relative">
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- 3D Grid -->
+  <div class="grid-3d" id="grid3d"></div>
+
+  <!-- Hero Section -->
+  <section class="relative flex flex-col items-center justify-center text-center px-6 py-32">
+    <img src="https://scontent-sjc3-1.xx.fbcdn.net/v/t39.30808-6/313414571_177877771568087_5494473195134217464_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEu4YxqM58CYGN6kSSz9jh-LEaeEF8B-2wsRp4QXwH7bNzICa2nTHBgU5cwEn9NZ4yQ98oBJ8J7I4V02PzMLsJa&_nc_ohc=QCwhN3uksiAQ7kNvwFvdQFE&_nc_oc=Adn2qEgPpl0AmurgCxI1x7J1s48_0nuBbjSWJyccPT3wj_c4CaAAHSiLGFZ9nFC2dMQ&_nc_zt=23&_nc_ht=scontent-sjc3-1.xx&_nc_gid=Lnk6oJgYSEkMHTF3Spu6uQ&oh=00_Afe4laGT2xKvkXOk_sP__NOkKEiV5z4CpvdAoPkQ2kC3bA&oe=69043C69" alt="IndabaX Sudan 2025" class="w-full max-w-4xl rounded-2xl shadow-2xl border border-yellow-400/30" id="heroImage">
+    <h1 class="mt-10 text-5xl md:text-7xl font-bold bg-gradient-to-r from-yellow-400 via-purple-400 to-pink-500 bg-clip-text text-transparent" id="heroTitle">IndabaX Sudan 2025</h1>
+    <p class="mt-6 max-w-2xl text-lg text-gray-300" id="heroDesc">
+      The premier event connecting young innovators, tech enthusiasts, and industry leaders to explore the latest in <strong>Artificial Intelligence (AI)</strong> and emerging technologies.
+    </p>
+    <button class="mt-10 bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-lg px-8 py-4 rounded-full shadow-xl transition-transform transform hover:scale-105" id="heroBtn">Learn More</button>
+  </section>
+
+  <!-- About Section -->
+  <section class="px-6 md:px-24 py-20 bg-black/60 backdrop-blur-xl border-t border-yellow-400/10">
+    <h2 class="text-4xl font-bold mb-8 text-center bg-gradient-to-r from-yellow-400 via-purple-400 to-pink-400 bg-clip-text text-transparent" id="aboutTitle">About the Event</h2>
+    <p class="text-gray-300 text-lg leading-relaxed max-w-4xl mx-auto" id="aboutDesc">
+      IndabaX Sudan 2025 aims to empower youth through technology and AI, providing a platform for learning, networking, and hands-on experience. The event brings together students, developers, entrepreneurs, and industry experts to share insights, explore innovative solutions, and collaborate on projects that drive digital transformation.
+    </p>
+    <ul class="grid md:grid-cols-2 gap-8 mt-12 text-gray-200 max-w-5xl mx-auto">
+      <li><span class="text-yellow-400 font-semibold">Workshops & Training:</span> Interactive sessions with real-world AI applications.</li>
+      <li><span class="text-yellow-400 font-semibold">Keynote Speeches:</span> Insights from global and local tech leaders.</li>
+      <li><span class="text-yellow-400 font-semibold">Networking:</span> Build connections with innovators and mentors.</li>
+      <li><span class="text-yellow-400 font-semibold">Competitions:</span> Show your creativity and AI problem-solving skills.</li>
+    </ul>
+    <p class="mt-12 text-center text-gray-400 italic">Designed to inspire, educate, and connect the next generation of tech leaders in a professional and futuristic environment.</p>
+  </section>
+
+  <!-- GSAP Scripts -->
+  <script>
+    // Generate stars
+    const starsContainer = document.getElementById('stars');
+    for(let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.width = `${Math.random() * 2 + 1}px`;
+      star.style.height = star.style.width;
+      starsContainer.appendChild(star);
+    }
+
+    // Animate stars slowly
+    gsap.to('.star', {
+      y: '+=20',
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      duration: 3
+    });
+
+    // Animate 3D grid
+    gsap.to('#grid3d', {
+      x: -500,
+      y: -500,
+      repeat: -1,
+      yoyo: true,
+      duration: 30,
+      ease: 'linear'
+    });
+
+    // Hero elements animations on scroll
+    gsap.from('#heroTitle', {opacity:0, y:-50, duration:1, scrollTrigger:'#heroTitle'});
+    gsap.from('#heroDesc', {opacity:0, y:30, duration:1, delay:0.3, scrollTrigger:'#heroDesc'});
+    gsap.from('#heroBtn', {opacity:0, y:30, duration:1, delay:0.5, scrollTrigger:'#heroBtn'});
+    gsap.from('#aboutTitle', {opacity:0, y:40, duration:1, scrollTrigger:'#aboutTitle'});
+    gsap.from('#aboutDesc', {opacity:0, y:40, duration:1, delay:0.2, scrollTrigger:'#aboutDesc'});
+  </script>
+</body>
+</html>
